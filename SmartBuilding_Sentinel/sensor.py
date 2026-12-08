@@ -52,7 +52,7 @@ def generate_value(sensor_type):
 
 def run_sensor(sensor):
     """Un thread représente un capteur virtuel."""
-    # Décalage aléatoire pour que les capteurs n'envoient pas tous ensemble.
+    # Décalage aléatoire 
     time.sleep(random.uniform(0, SENSOR_INTERVAL))
 
     while True:
@@ -63,7 +63,7 @@ def run_sensor(sensor):
         }
 
         try:
-            # Une connexion TCP courte par mesure : facile à comprendre.
+            
             with socket.create_connection((HOST, PORT), timeout=3) as client:
                 client.sendall((json.dumps(message) + "\n").encode("utf-8"))
         except OSError:

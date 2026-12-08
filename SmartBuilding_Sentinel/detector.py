@@ -53,5 +53,5 @@ def analyze_measurement(measurement):
         "minimum": minimum,
         "maximum": maximum,
         "unit": LIMITS[sensor_type]["unit"],
-        "worker_pid": os.getpid(),   # montre quel processus a fait le calcul
+        "worker_pid": os.getpid(), 
     }

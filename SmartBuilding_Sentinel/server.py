@@ -40,9 +40,7 @@ class IoTServer:
                 self.executor, analyze_measurement, measurement
             )
 
-            # Synchronisation : tout ce qui suit est exécuté par la seule
-            # boucle asyncio, sans await : aucune modification n'est
-            # interrompue, donc pas besoin de Lock.
+     
             self.total_measurements += 1
             if result["anomaly"]:
                 self.total_anomalies += 1
@@ -95,14 +93,14 @@ class IoTServer:
             "measurements": self.measurements,
             "incidents": self.manager.get_all(),
         }
-        # Écriture atomique : le dashboard ne lit jamais un fichier à moitié écrit.
+        # Écriture atomique 
         temp_file = DASHBOARD_FILE + ".tmp"
         try:
             with open(temp_file, "w", encoding="utf-8") as file:
                 json.dump(data, file, ensure_ascii=False)
             os.replace(temp_file, DASHBOARD_FILE)
         except PermissionError:
-            pass  # (Windows) fichier en cours de lecture : réessai à la prochaine mesure
+            pass  # (Windows) fichier en cours de lecture 
 
     async def start(self):
         server = await asyncio.start_server(
@@ -115,7 +113,7 @@ class IoTServer:
 
 def run_server():
     app = IoTServer()
-    # Repart d'un état propre à chaque lancement.
+
     if os.path.exists(STATUS_FILE):
         os.remove(STATUS_FILE)
     app.save_dashboard_data(force=True)

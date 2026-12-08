@@ -7,14 +7,13 @@ from sensor import start_sensors
 
 
 def main():
-    # Le serveur asyncio tourne dans un thread dédié.
+
     server_thread = threading.Thread(target=run_server, daemon=True)
     server_thread.start()
 
-    # Laisse le temps au serveur de démarrer.
+ 
     time.sleep(1)
 
-    # Chaque capteur est ensuite lancé dans son propre thread.
     print(f"[MAIN] {len(BUILDINGS)} bâtiments simulés")
     start_sensors()
 
